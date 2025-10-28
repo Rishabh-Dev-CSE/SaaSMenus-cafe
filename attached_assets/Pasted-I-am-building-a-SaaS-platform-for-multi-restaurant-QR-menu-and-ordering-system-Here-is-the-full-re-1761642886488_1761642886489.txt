@@ -1,0 +1,58 @@
+I am building a SaaS platform for multi-restaurant QR menu and ordering system.
+Here is the full requirement:
+
+🎯 Goal
+
+Restaurants can create their own accounts.
+
+Each restaurant can add/manage their tables, generate unique QR codes, manage menus, and receive customer orders digitally.
+
+Customers scan QR on the table → see menu → add items to cart → place order → pay via Razorpay → track order status live.
+
+Restaurant staff receives order instantly in their dashboard, can update status (Pending → Preparing → Ready → Served).
+
+Razorpay payments should be directly linked to each restaurant’s own account (multi-merchant model).
+
+Super Admin (platform owner) can manage all restaurants, subscriptions, and monitor usage.
+
+🔑 Tech Stack
+
+Backend: Django (Django REST Framework, Django Channels for WebSocket)
+
+Frontend: React (Customer app, Restaurant dashboard, Admin dashboard)
+
+Database: MySQL (multi-tenant schema with restaurant_id foreign keys)
+
+Payments: Razorpay (with sub-merchant payouts)
+
+Real-time: WebSocket (Django Channels + Redis)
+
+Deployment: Docker + AWS/DigitalOcean
+
+📂 Core Modules
+
+Authentication & Roles: Super Admin, Restaurant Owner, Staff, Customer
+
+Restaurant Management: Profile, tables, QR generation
+
+Menu Management: CRUD for items, categories, images
+
+Order Management: Place order, order tracking, kitchen dashboard
+
+Payment Integration: Razorpay (restaurant-specific accounts)
+
+Reports & Analytics: Sales, top items, daily/monthly revenue
+
+Subscription Module: SaaS plans (Free, Pro, Enterprise) + billing
+
+Super Admin Panel: Manage restaurants, monitor usage, manage subscriptions
+
+📊 Workflow Summary
+
+Customer: Scan QR → Open menu → Select items → Place order → Pay → Track order
+
+Restaurant Owner: Signup/Login → Setup profile + Razorpay → Add menu + tables → Manage orders → See reports
+
+Kitchen Staff: Receive orders in real-time → Update status → Serve
+
+Super Admin: Manage restaurants, subscriptions, and overall SaaS platform
